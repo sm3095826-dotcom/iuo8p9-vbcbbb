@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "User Account",
+      "description": "Authenticated employee or administrator account with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Admin", "Manager", "Sales Employee", "Purchase Employee", "Accountant", "Viewer"],
+          "maxLength": 40
+        },
+        "active": { "type": "boolean" },
+        "customPermissions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "Admin Marker",
+      "description": "Trusted administrator lookup marker keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "StoreSetting": {
+      "title": "Store Setting",
+      "description": "Customizable configuration document for business profile, appearance, dashboard, menus, forms, invoices, catalog metadata, and system rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "payload": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "payload", "updatedBy", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Building material inventory item with pricing, units, stock thresholds, and costing layers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "imageUrl": { "type": "string", "maxLength": 512 },
+        "code": { "type": "string", "maxLength": 64 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "maxLength": 80 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "purchasePrice": { "type": "number" },
+        "avgCost": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "retailPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "openingStock": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "reservedStock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "maxStock": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "taxRate": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive"], "maxLength": 20 },
+        "customFields": { "type": "object" },
+        "fifoLayers": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "code", "category", "purchasePrice", "avgCost", "sellingPrice", "unit", "currentStock", "minStock", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StockLedgerEntry": {
+      "title": "Stock Ledger Entry",
+      "description": "Immutable inventory movement log for sales, purchases, returns, and manual adjustments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "unit": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["purchase", "sale", "sale_return", "purchase_return", "adjustment", "opening"], "maxLength": 32 },
+        "delta": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "referenceCode": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 300 },
+        "performedBy": { "type": "string", "maxLength": 128 },
+        "performedByName": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productName", "unit", "type", "delta", "balanceAfter", "performedBy", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Contractor or retail buyer profile with Khata balance and contact details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "customerCode": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mobile": { "type": "string", "maxLength": 32 },
+        "area": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "previousBalance": { "type": "number" },
+        "totalSales": { "type": "number" },
+        "totalPayments": { "type": "number" },
+        "outstandingDue": { "type": "number" },
+        "advanceBalance": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "customFields": { "type": "object" },
+        "lastActiveDate": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerCode", "name", "mobile", "totalSales", "totalPayments", "outstandingDue", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Building materials distributor or quarry supplier account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "supplierCode": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "contact": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 300 },
+        "totalPurchases": { "type": "number" },
+        "totalPayments": { "type": "number" },
+        "outstandingDue": { "type": "number" },
+        "advanceBalance": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "supplierCode", "name", "contact", "totalPurchases", "totalPayments", "outstandingDue", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SaleInvoice": {
+      "title": "Sale Invoice",
+      "description": "Customer sales invoice with itemized materials, payment settlement, and COGS tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "invoiceNo": { "type": "string", "maxLength": 64 },
+        "clientRequestId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 140 },
+        "customerMobile": { "type": "string", "maxLength": 32 },
+        "customerArea": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "itemsSummary": { "type": "string", "maxLength": 300 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "cogsAmount": { "type": "number" },
+        "receivedAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer", "Card", "Credit", "Other"], "maxLength": 32 },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Partial", "Credit Due"], "maxLength": 24 },
+        "isGst": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "customFields": { "type": "object" },
+        "returnsTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "returned", "cancelled"], "maxLength": 24 },
+        "saleDate": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "invoiceNo", "customerId", "customerName", "items", "subtotal", "totalAmount", "receivedAmount", "dueAmount", "paymentMethod", "paymentStatus", "status", "saleDate", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PurchaseBill": {
+      "title": "Purchase Bill",
+      "description": "Supplier inwarding purchase order/bill with stock and payable updates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "billNo": { "type": "string", "maxLength": 64 },
+        "clientRequestId": { "type": "string", "maxLength": 128 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "items": { "type": "array" },
+        "itemsSummary": { "type": "string", "maxLength": 300 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 32 },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Partial", "Credit Due"], "maxLength": 24 },
+        "purchaseDate": { "type": "string", "maxLength": 40 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "customFields": { "type": "object" },
+        "returnsTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "returned", "cancelled"], "maxLength": 24 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "billNo", "supplierId", "supplierName", "items", "subtotal", "totalAmount", "paidAmount", "dueAmount", "paymentStatus", "status", "purchaseDate", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "Payment Record",
+      "description": "Linked customer collection or supplier payment entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "clientRequestId": { "type": "string", "maxLength": 128 },
+        "partyType": { "type": "string", "enum": ["customer", "supplier"], "maxLength": 20 },
+        "partyId": { "type": "string", "maxLength": 128 },
+        "partyName": { "type": "string", "maxLength": 140 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "referenceNo": { "type": "string", "maxLength": 64 },
+        "paymentType": { "type": "string", "enum": ["sale_payment", "due_collection", "advance", "purchase_payment", "refund"], "maxLength": 32 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "maxLength": 32 },
+        "note": { "type": "string", "maxLength": 300 },
+        "paymentDate": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "partyType", "partyId", "partyName", "paymentType", "amount", "method", "paymentDate", "createdBy", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational expense entry such as rent, transport, labour, or electricity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 400 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "customFields": { "type": "object" },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "amount", "expenseDate", "paymentMethod", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Append-only user activity log recording financial and inventory changes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 80 },
+        "module": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "module", "summary", "actorUid", "actorEmail", "createdAt"]
+    },
+    "BackupMetadata": {
+      "title": "Backup Metadata",
+      "description": "Metadata record tracking manual and scheduled backups.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 160 },
+        "backupType": { "type": "string", "enum": ["manual", "auto"], "maxLength": 20 },
+        "recordCounts": { "type": "object" },
+        "checksum": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["verified", "restored"], "maxLength": 24 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "backupType", "recordCounts", "checksum", "status", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts and role permissions"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted administrator lookup documents"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Business, appearance, dashboard, menu, form, and invoice customization documents"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Building materials inventory catalog"
+    },
+    "/stockLedger/{ledgerId}": {
+      "schema": { "$ref": "#/entities/StockLedgerEntry" },
+      "description": "Stock movement audit ledger"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer and contractor Khata accounts"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier and distributor accounts"
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleInvoice" },
+      "description": "Customer sales invoices"
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseBill" },
+      "description": "Supplier purchase bills"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Linked customer receipts and supplier payments"
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Shop operating expenses"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only security and transaction audit trail"
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupMetadata" },
+      "description": "Database backup verification records"
+    }
+  }
+}

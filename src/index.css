@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --hb-primary: #0066FF;
+  --hb-secondary: #0F172A;
+  --hb-bg: #F7F9FC;
+  --hb-surface: #FFFFFF;
+  --hb-font: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --hb-font-size: 14px;
+  --hb-radius-card: 16px;
+  --hb-radius-btn: 12px;
+}
+
+.dark {
+  --hb-bg: #0B1120;
+  --hb-surface: #111827;
+}
+
+html,
+body {
+  font-family: var(--hb-font);
+  font-size: var(--hb-font-size);
+  background-color: var(--hb-bg);
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only-area {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

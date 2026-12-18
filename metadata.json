@@ -1,0 +1,6 @@
+{
+  "name": "Hena Builders ERP",
+  "description": "Complete Building Materials Business Management ERP & PWA for Hena Builders — Inventory, Counter Billing, Khata Register, Purchases, Expenses, Reports, AI Photo Scanner & No-Code Customization.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
